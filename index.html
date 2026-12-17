@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <title>Cruise Finder | Compare & Match Your Ideal Cruise Ship</title>
 
-<script src="https://https://tailwindcss.com"></script>
-<link href="https://https://googleapis.com" rel="stylesheet">
-
 <style>
+*{box-sizing:border-box}
 body{
-    font-family:'Montserrat',sans-serif;
+    margin:0;
+    padding-bottom:40px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
     background-image:url("sea-background.jpg");
     background-size:cover;
     background-position:center bottom;
@@ -19,102 +19,81 @@ body{
     background-repeat:no-repeat;
     color:#1e293b;
 }
-
-section > div{
-    position:relative;
-    z-index:1;
-}
-    
-.option-btn{
-    padding:10px 18px;
-    border-radius:999px;
-    background:white;
-    border:1px solid #dbe4ee;
-    cursor:pointer;
-    transition:.2s;
-    font-size:14px;
-    font-weight:500;
-}
-
-.option-btn:hover{
-    background:#eff6ff;
-}
-
-.option-btn.active{
-    background:#2563eb;
-    color:white;
-    border-color:#2563eb;
-}
-
-.ship-card{
-    background:white;
-    border-radius:24px;
-    overflow:hidden;
-    box-shadow:0 8px 30px rgba(0,0,0,.06);
-    transition:.25s;
-}
-
-.ship-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 16px 40px rgba(0,0,0,.12);
-}
-
-#shipModalContent::-webkit-scrollbar{
-    width:8px;
-}
-
-#shipModalContent::-webkit-scrollbar-thumb{
-    background:#cbd5e1;
-    border-radius:999px;
-}
+nav{background:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+nav a,nav button{background:none;border:none;font:inherit;cursor:pointer;color:#1e293b;text-decoration:none}
+nav>a{font-weight:700;color:#2563eb;font-size:18px}
+nav div{display:flex;gap:20px;font-size:14px;font-weight:500}
+nav a:hover,nav button:hover{color:#2563eb}
+section{max-width:1152px;margin:32px auto 0;padding:0 24px}
+section>div{position:relative;z-index:1;background:#fff;border-radius:32px;box-shadow:0 10px 25px rgba(0,0,0,.08);border:1px solid #e5e7eb;padding:32px}
+section:first-of-type>div>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+h1{font-size:44px;font-weight:700;margin:0}
+h2{font-size:28px;font-weight:700;margin:0 0 16px}
+p{color:#4b5563;line-height:1.6}
+#bannerImage{width:420px;max-width:100%;height:220px;object-fit:cover;border-radius:24px;box-shadow:0 10px 15px rgba(0,0,0,.1)}
+#filters .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+label{display:block;font-weight:700;font-size:14px;margin-top:20px}
+#filters .grid label{margin-top:0}
+select{width:100%;margin-top:10px;padding:12px;border-radius:16px;border:1px solid #d1d5db;background:#f9fafb;font:inherit}
+#atmosphere,#amenities{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.option-btn{padding:10px 18px;border-radius:999px;background:#fff;border:1px solid #dbe4ee;cursor:pointer;transition:.2s;font-size:14px;font-weight:500}
+.option-btn:hover{background:#eff6ff}
+.option-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+#filters button[onclick="calculateScores()"]{display:block;margin:36px auto 0;background:#2563eb;color:#fff;font-weight:700;border:none;padding:16px 32px;border-radius:16px;font-size:16px;cursor:pointer;box-shadow:0 10px 15px rgba(37,99,235,.25)}
+#filters button[onclick="calculateScores()"]:hover{background:#1d4ed8}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.ship-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.06);transition:.25s;cursor:pointer;border:1px solid #e5e7eb}
+.ship-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.ship-card img{width:100%;height:208px;object-fit:cover}
+.ship-card>div{padding:20px}
+.ship-card button{margin-top:16px;width:100%;background:#2563eb;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:600;cursor:pointer}
+#shipModal,#infoModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+#shipModal.opacity-0,#infoModal.hidden{display:none!important}
+#shipModalContent,#infoModal>div{background:#fff;border-radius:28px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;position:relative;box-shadow:0 25px 50px rgba(0,0,0,.25)}
+#shipModalContent img{width:100%;height:260px;object-fit:cover;border-radius:20px}
+#shipModalContent a{display:block;margin-top:24px;width:100%;background:#2563eb;color:#fff;padding:16px;border-radius:16px;font-weight:700;text-align:center;text-decoration:none}
+#shipModalContent::-webkit-scrollbar{width:8px}
+#shipModalContent::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+footer{background:#fff;margin-top:48px;padding:24px;text-align:center;color:#6b7280;font-size:14px}
+footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:12px}
+footer button,footer a{background:none;border:none;color:#2563eb;font:inherit;font-weight:500;cursor:pointer;text-decoration:none}
+footer button:hover,footer a:hover{text-decoration:underline}
 </style>
 </head>
 
 <body>
 
-<nav class="bg-white shadow-md p-4 flex justify-between items-center">
-    <a href="#filters" class="font-bold text-blue-600 text-lg">
-        Cruise Finder
-    </a>
-
-    <div class="flex items-center gap-5 text-sm font-medium">
-        <a href="#filters" class="hover:text-blue-600">Find Your Ship</a>
-        <button type="button" onclick="openInfoModal('howItWorks')" class="hover:text-blue-600">How It Works</button>
-        <button type="button" onclick="openInfoModal('about')" class="hover:text-blue-600">About</button>
+<nav>
+    <a href="#filters">Cruise Finder</a>
+    <div>
+        <a href="#filters">Find Your Ship</a>
+        <button type="button" onclick="openInfoModal('howItWorks')">How It Works</button>
+        <button type="button" onclick="openInfoModal('about')">About</button>
     </div>
 </nav>
     
 <!-- Header -->
-<section class="max-w-6xl mx-auto px-6 pt-10">
-    <div class="bg-white rounded-[32px] shadow-xl border border-gray-200 p-8">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-            <div>
-                <h1 class="text-5xl font-bold">
-                    Cruise Finder
-                </h1>
-                <p class="mt-4 text-lg text-gray-600 max-w-xl">
+<section>
+    <div>
+        <div>
+            <div style="flex:1;min-width:280px">
+                <h1>Cruise Finder</h1>
+                <p style="margin-top:16px;font-size:18px;max-width:560px">
                     Find the cruise ship that matches your holiday style instead of endlessly scrolling through cruise websites.
                 </p>
             </div>
-
-            <div class="w-full lg:w-[420px] h-[220px] rounded-3xl overflow-hidden shadow-lg">
-                <img
-                    id="bannerImage"
-                    src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/2147843317/images/6851e1-8b04-3a1f-3f13-f66668f4a45_rccl-cococay-landscape-professor-melissa-horizontal-3.jpg"
-                    alt="Cruise ships docked at port"
-                    class="w-full h-full object-cover">
-            </div>
+            <img id="bannerImage" src="sea-background.jpg" alt="Cruise ships">
         </div>
     </div>
 </section>
 
 <!-- Filters -->
-<section id="filters" class="max-w-6xl mx-auto px-6 mt-8">
-    <div class="bg-white rounded-[32px] shadow-lg border border-gray-200 p-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<section id="filters">
+    <div>
+        <div class="grid">
             <div>
-                <label class="font-bold text-sm">Budget</label>
-                <select id="budget" class="w-full mt-3 p-3 rounded-2xl border bg-gray-50">
+                <label>Budget</label>
+                <select id="budget">
                     <option value="Budget">Budget</option>
                     <option value="Mid">Mid</option>
                     <option value="Luxury">Luxury</option>
@@ -122,8 +101,8 @@ section > div{
             </div>
 
             <div>
-                <label class="font-bold text-sm">Ship Size</label>
-                <select id="size" class="w-full mt-3 p-3 rounded-2xl border bg-gray-50">
+                <label>Ship Size</label>
+                <select id="size">
                     <option value="Small">Small</option>
                     <option value="Medium">Medium</option>
                     <option value="Large">Large</option>
@@ -133,9 +112,9 @@ section > div{
         </div>
 
         <!-- Preferred Onboard Language -->
-        <div class="mt-8">
-            <label class="font-bold text-sm">Preferred Onboard Language</label>
-            <select id="language" class="w-full mt-3 p-3 rounded-2xl border bg-gray-50">
+        <div>
+            <label>Preferred Onboard Language</label>
+            <select id="language">
                 <option value="English">English</option>
                 <option value="Italian">Italian</option>
                 <option value="Spanish">Spanish</option>
@@ -145,9 +124,9 @@ section > div{
         </div>
 
         <!-- Atmosphere -->
-        <div class="mt-8">
-            <label class="font-bold text-sm">Atmosphere</label>
-            <div id="atmosphere" class="flex flex-wrap gap-3 mt-4">
+        <div>
+            <label>Atmosphere</label>
+            <div id="atmosphere">
                 <button type="button" class="option-btn" data-value="Family">Family</button>
                 <button type="button" class="option-btn" data-value="Adventure">Adventure</button>
                 <button type="button" class="option-btn" data-value="Relaxation">Relaxation</button>
@@ -156,9 +135,9 @@ section > div{
         </div>
 
         <!-- Amenities -->
-        <div class="mt-8">
-            <label class="font-bold text-sm">Amenities</label>
-            <div id="amenities" class="flex flex-wrap gap-3 mt-4">
+        <div>
+            <label>Amenities</label>
+            <div id="amenities">
                 <button type="button" class="option-btn" data-value="Pools">Pools</button>
                 <button type="button" class="option-btn" data-value="Spa">Spa</button>
                 <button type="button" class="option-btn" data-value="Shows">Shows</button>
@@ -168,75 +147,44 @@ section > div{
             </div>
         </div>
 
-        <div class="text-center mt-10">
-            <button
-                type="button"
-                onclick="calculateScores()"
-                class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition">
-                Find My Perfect Ship
-            </button>
-        </div>
+        <button type="button" onclick="calculateScores()">
+            Find My Perfect Ship
+        </button>
     </div>
 </section>
 
 <!-- Results -->
-<section id="resultsSection" style="display:none;" class="max-w-6xl mx-auto px-6 mt-12 mb-16">
-    <h2 class="text-3xl font-bold mb-6">
-        Recommended Ships
-    </h2>
-
-    <div id="results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+<section id="resultsSection" style="display:none;margin-bottom:64px">
+    <h2>Recommended Ships</h2>
+    <div id="results"></div>
 </section>
 
 <!-- Ship Details Modal -->
-<div
-    id="shipModal"
-    onclick="if(event.target===this) closeModal()"
-    class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none transition duration-300">
-
-    <div
-        id="shipModalContent"
-        class="relative bg-white rounded-[32px] max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform translate-y-8 transition duration-300">
-
-        <button
-            type="button"
-            onclick="closeModal()"
-            class="absolute top-5 right-6 text-4xl text-white drop-shadow z-20">
-            &times;
-        </button>
-
+<div id="shipModal" onclick="if(event.target===this) closeModal()" class="opacity-0 pointer-events-none">
+    <div id="shipModalContent">
+        <button type="button" onclick="closeModal()" style="position:absolute;top:16px;right:20px;font-size:32px;background:#fff;border:none;border-radius:999px;width:40px;height:40px;cursor:pointer;line-height:1">&times;</button>
         <div id="modalContent"></div>
     </div>
 </div>
 
 <!-- Info Modal (How It Works, About, Privacy, Contact) -->
-<div
-    id="infoModal"
-    onclick="if(event.target===this) closeInfoModal()"
-    class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
-
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8 relative shadow-2xl">
-        <button
-            type="button"
-            onclick="closeInfoModal()"
-            class="absolute top-5 right-6 text-3xl text-gray-400 hover:text-gray-700">
-            &times;
-        </button>
-
+<div id="infoModal" onclick="if(event.target===this) closeInfoModal()" class="hidden">
+    <div>
+        <button type="button" onclick="closeInfoModal()" style="position:absolute;top:16px;right:20px;font-size:32px;background:none;border:none;color:#9ca3af;cursor:pointer;line-height:1">&times;</button>
         <div id="infoModalBody"></div>
     </div>
 </div>
 
-<footer class="bg-white mt-12 p-6 text-center text-gray-500 text-sm">
-    <div class="flex flex-wrap justify-center gap-6 mb-3 font-medium text-blue-600">
-        <button type="button" onclick="openInfoModal('about')" class="hover:underline">About</button>
-        <button type="button" onclick="openInfoModal('privacy')" class="hover:underline">Privacy Policy</button>
-        <button type="button" onclick="openInfoModal('contact')" class="hover:underline">Contact</button>
-        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="hover:underline">Discord Community</a>
+<footer>
+    <div>
+        <button type="button" onclick="openInfoModal('about')">About</button>
+        <button type="button" onclick="openInfoModal('privacy')">Privacy Policy</button>
+        <button type="button" onclick="openInfoModal('contact')">Contact</button>
+        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord Community</a>
     </div>
 
     <p>© 2026 Cruise Finder • Ireland</p>
-    <p class="mt-1">
+    <p style="margin-top:4px">
         Cruise Finder may earn commissions from bookings made through outbound links on this site. This does not affect the price of your cruise.
     </p>
 </footer>
@@ -250,7 +198,7 @@ section > div{
     var s = d.createElement(t);
     s.type = 'text/javascript';
     s.async = true;
-s.src = 'https://s.src = 'https://
+    s.src = 'https://viglink.com';
     var r = d.getElementsByTagName(t)[0];
     r.parentNode.insertBefore(s, r);
   }(document, 'script'));
