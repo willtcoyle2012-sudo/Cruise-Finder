@@ -1,11 +1,16 @@
 
-function showConstruction() {
-    document.getElementById("constructionModal").classList.remove("hidden");
-}
+const infoPages = {
+    howItWorks: `<h2 class="text-2xl font-bold mb-3">How It Works</h2><p class="text-gray-600 mb-3">Pick your budget, ship size, onboard language, vibe, and amenities to rank ships by percentage match and view official sailings.</p>`,
+    about: `<h2 class="text-2xl font-bold mb-3">About Cruise Finder</h2><p class="text-gray-600 mb-4">Cruise Finder is an independent cruise ship comparison tool based in Ireland.</p><a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-xl">Join Our Discord</a>`,
+    privacy: `<h2 class="text-2xl font-bold mb-3">Privacy Policy</h2><p class="text-gray-600">We do not require accounts or store personal profiles. Outbound links may use affiliate cookies via Sovrn Commerce. Questions: <a href="mailto:willtcoyle2012@gmail.com" class="text-blue-600 underline">willtcoyle2012@gmail.com</a>.</p>`,
+    contact: `<h2 class="text-2xl font-bold mb-3">Contact</h2><p class="text-gray-600">Based in Ireland. Email: <a href="mailto:willtcoyle2012@gmail.com" class="text-blue-600 underline">willtcoyle2012@gmail.com</a></p>`
+};
 
-function closeConstruction() {
-    document.getElementById("constructionModal").classList.add("hidden");
+function openInfoModal(key) {
+    document.getElementById("infoModalBody").innerHTML = infoPages[key] || "";
+    document.getElementById("infoModal").classList.remove("hidden");
 }
+function closeInfoModal() { document.getElementById("infoModal").classList.add("hidden"); }
 
 // =========================
 // STATE
